@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de ATMs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .btn-eliminar {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn-eliminar:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('index') }}">Volver al inicio</a>
+
+    <!-- El resto del contenido original de historial-atm.html -->
+
+    <h1>Historial de ATMs dados de baja</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th><th>IP</th><th>Marca</th><th>Modelo</th>
+                <th>Software</th><th>Fecha Hasta</th><th>Usuario Actual</th>
+                <th>Estado</th><th>Fecha Baja</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in historial %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }}</td>
+                <td>{{ r[3] }}</td>
+                <td>{{ r[4] }}</td>
+                <td>{{ r[5] }}</td>
+                <td>{{ r[6] }}</td>
+                <td>{{ r[7] }}</td>
+                <td>{{ r[8] }}</td>
+                <td>
+                    <button class="btn-eliminar" onclick="eliminarFila(this)">Eliminar-Historial</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+    function eliminarFila(btn) {
+        if (!confirm("¿Seguro que quieres eliminar este registro del historial?")) return;
+
+        let fila = btn.closest("tr");
+        let id = fila.cells[0].innerText;
+
+        fetch("/eliminar_historial", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: id })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                fila.remove();
+                alert("Registro eliminado correctamente.");
+            } else {
+                alert("Error al eliminar el registro.");
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Error de conexión con el servidor.");
+        });
+    }
+    </script>
+</body>
+</html>
+

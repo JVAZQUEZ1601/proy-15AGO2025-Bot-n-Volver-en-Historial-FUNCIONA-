@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - ABM de ATM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            width: 350px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .login-container input:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,123,255,0.5);
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #btnAceptar {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        #btnAceptar:hover {
+            background-color: #0056b3;
+        }
+
+        #btnCancelar {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        #btnCancelar:hover {
+            background-color: #495057;
+        }
+
+        #mensajeError {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login - ABM de ATM</h2>
+        <input type="text" id="usuario" placeholder="Usuario">
+        <input type="password" id="contrasena" placeholder="Contraseña">
+        <button id="btnAceptar">Aceptar</button>
+        <button id="btnCancelar">Cancelar</button>
+        <p id="mensajeError"></p>
+    </div>
+
+    <script>
+        document.getElementById("btnCancelar").addEventListener("click", () => {
+            window.location.href = '/';
+        });
+
+        document.getElementById("btnAceptar").addEventListener("click", () => {
+            const usuario = document.getElementById("usuario").value.trim();
+            const contrasena = document.getElementById("contrasena").value.trim();
+
+            fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario, contrasena })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) {
+                    window.location.href = '/abm';
+                } else {
+                    const mensaje = document.getElementById("mensajeError");
+                    mensaje.textContent = "Usuario o contraseña incorrectos";
+                    mensaje.style.display = "block";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

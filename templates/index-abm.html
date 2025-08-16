@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ABM de ATM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .download-buttons {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .download-buttons a {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .download-buttons a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestión de ATMs</h1>
+
+    <!-- Botones de descarga -->
+    <div class="download-buttons">
+        <a href="{{ url_for('download_excel') }}">Descargar Excel</a>
+        <a href="{{ url_for('download_pdf') }}">Descargar PDF</a>
+    </div>
+
+    <!-- Aquí va tu tabla de ATMs -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>IP</th>
+                <th>Modelo</th>
+                <th>Software</th>
+                <th>Usuario</th>
+                <th>Fecha Alta</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for atm in atms %}
+            <tr>
+                <td>{{ atm[0] }}</td>
+                <td>{{ atm[1] }}</td>
+                <td>{{ atm[2] }}</td>
+                <td>{{ atm[3] }}</td>
+                <td>{{ atm[4] }}</td>
+                <td>{{ atm[5] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard de ATMs</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            color: #333;
+            font-size: 2.2rem;
+        }
+
+        .contenedor-tarjetas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .tarjeta {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            /*width: 260px;*/
+            width: 300px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .tarjeta p {
+            margin: 8px 0;
+            /*color: #555;*/
+            color:brown;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .tarjeta p strong {
+            /*color: #007BFF;*/
+            color: black;
+        }
+
+        .links-navegacion {
+            margin: 50px 0 40px 0;
+            text-align: center;
+        }
+
+        .links-navegacion a {
+            display: inline-block;
+            margin: 8px 15px;
+            padding: 12px 25px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .links-navegacion a:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tarjeta {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tarjeta {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>DASHBOARD</h1>
+
+    <div class="contenedor-tarjetas">
+        {% for registro in registros %}
+        <div class="tarjeta">
+            <p><strong>ID:</strong> {{ registro[0] }}</p>
+            <p><strong>IP:</strong> {{ registro[1] }}</p>
+            <p><strong>Marca:</strong> {{ registro[2] }}</p>
+            <p><strong>Modelo:</strong> {{ registro[3] }}</p>
+            <p><strong>Software:</strong> {{ registro[4] }}</p>
+            <p><strong>Fecha hasta:</strong> {{ registro[5] }}</p>
+            <p><strong>Usuario Actual:</strong> {{ registro[6] }}</p>
+            <p><strong>Estado:</strong> {{ registro[7] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="links-navegacion">
+        <a href="{{ url_for('index') }}">Volver al inicio</a>
+    </div>
+</body>
+</html>
